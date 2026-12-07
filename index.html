@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schema (JSON-LD) Generator · Anirudh Katti</title>
+    <meta
+      name="description"
+      content="A free tool to generate clean, valid schema.org JSON-LD for LocalBusiness, Organization, Service, FAQ and Article. Copy, paste, validate. Built by Anirudh Katti, SEO / AEO / GEO."
+    />
+    <meta property="og:title" content="Free Schema (JSON-LD) Generator" />
+    <meta property="og:description" content="Generate clean, valid schema.org JSON-LD in seconds. By Anirudh Katti." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f9f7;
+        --surface: #ffffff;
+        --ink: #1b2a22;
+        --muted: #5c6b63;
+        --line: #e3e9e4;
+        --primary: #16a34a;
+        --primary-deep: #11813b;
+        --accent: #f97316;
+        --navy: #0f172a;
+        --radius: 14px;
+        --disp: "Bricolage Grotesque", system-ui, sans-serif;
+        --body: "Hanken Grotesk", system-ui, sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--body);
+        line-height: 1.5;
+      }
+      a { color: var(--primary-deep); }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: clamp(1.4rem, 1rem + 2vw, 2.6rem) 1.2rem 3rem; }
+      header { margin-bottom: 1.8rem; }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-family: var(--disp); font-weight: 700; font-size: 0.74rem;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary-deep);
+      }
+      .eyebrow .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+      h1 {
+        font-family: var(--disp); font-weight: 800; letter-spacing: -0.025em;
+        font-size: clamp(1.8rem, 1.4rem + 2.4vw, 2.8rem); margin: 0.5rem 0 0.4rem;
+      }
+      .sub { color: var(--muted); max-width: 46rem; margin: 0; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: start; margin-top: 1.8rem; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.3rem 1.3rem 1.5rem; box-shadow: 0 14px 34px -28px rgba(15, 42, 34, 0.5);
+      }
+      .out-card { position: sticky; top: 1rem; }
+      label { display: block; font-weight: 600; font-size: 0.85rem; margin: 0.9rem 0 0.3rem; }
+      label:first-of-type { margin-top: 0; }
+      .hint { font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+      input, select, textarea {
+        width: 100%; font-family: var(--body); font-size: 0.95rem; color: var(--ink);
+        background: #fbfdfb; border: 1.5px solid var(--line); border-radius: 10px; padding: 0.6rem 0.75rem;
+      }
+      input:focus, select:focus, textarea:focus {
+        outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+      }
+      textarea { resize: vertical; min-height: 64px; }
+      .type-row { margin-bottom: 0.4rem; }
+      .form[hidden] { display: none; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.8rem; }
+      .faq-item { border: 1px solid var(--line); border-radius: 10px; padding: 0.7rem 0.8rem; margin-top: 0.7rem; background: #fbfdfb; }
+      .faq-head { display: flex; justify-content: space-between; align-items: center; }
+      .faq-head b { font-size: 0.82rem; color: var(--muted); }
+      .btn {
+        font-family: var(--disp); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+        border: 0; border-radius: 999px; padding: 0.55rem 1.1rem; color: #fff; background: var(--primary);
+      }
+      .btn:hover { background: var(--primary-deep); }
+      .btn.ghost { background: transparent; color: var(--primary-deep); border: 1.5px solid var(--line); }
+      .btn.ghost:hover { border-color: var(--primary); background: #f0f7f2; }
+      .btn.small { font-size: 0.78rem; padding: 0.35rem 0.7rem; }
+      .btn.danger { color: #b42318; background: transparent; border: 0; padding: 0.2rem 0.4rem; }
+      .out-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+      .out-head h2 { font-family: var(--disp); font-size: 1rem; margin: 0; }
+      pre {
+        margin: 0; background: var(--navy); color: #e2e8f0; border-radius: 10px; padding: 1rem;
+        font-family: var(--mono); font-size: 0.82rem; line-height: 1.55; overflow: auto; max-height: 60vh;
+        white-space: pre-wrap; word-break: break-word;
+      }
+      .valrow { margin-top: 0.8rem; font-size: 0.82rem; color: var(--muted); }
+      .copied { color: var(--primary-deep); font-weight: 600; }
+      footer {
+        margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; align-items: center; color: var(--muted); font-size: 0.88rem;
+      }
+      footer a { font-weight: 600; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      .pill { background: var(--accent); color: #fff; font-family: var(--disp); font-weight: 700;
+        font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 999px; }
+      @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .out-card { position: static; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <span class="eyebrow"><span class="dot"></span>Free tool</span>
+        <h1>Schema (JSON-LD) Generator</h1>
+        <p class="sub">
+          Fill the form, get clean, valid <a href="https://schema.org" target="_blank" rel="noopener">schema.org</a>
+          JSON-LD, then paste it into your page's <code>&lt;head&gt;</code>. Better rich results, and clearer signals
+          for AI answer engines. Nothing is sent anywhere; it all runs in your browser.
+        </p>
+      </header>
+
+      <div class="grid">
+        <div class="card">
+          <div class="type-row">
+            <label for="type">Schema type</label>
+            <select id="type">
+              <option value="localbusiness">Local Business</option>
+              <option value="organization">Organization</option>
+              <option value="service">Service</option>
+              <option value="faq">FAQ Page</option>
+              <option value="article">Article</option>
+            </select>
+          </div>
+
+          <!-- Local Business -->
+          <div class="form" data-form="localbusiness">
+            <label>Business name</label><input data-f="name" placeholder="Gates Car" />
+            <div class="grid-2">
+              <div><label>Business type</label>
+                <input data-f="atype" value="LocalBusiness" placeholder="LocalBusiness, Restaurant, AutoRepair…" />
+              </div>
+              <div><label>Phone</label><input data-f="telephone" placeholder="+44 20 0000 0000" /></div>
+            </div>
+            <label>Website URL</label><input data-f="url" placeholder="https://example.com" />
+            <label>Image URL</label><input data-f="image" placeholder="https://example.com/photo.jpg" />
+            <div class="grid-2">
+              <div><label>Street</label><input data-f="street" placeholder="1 High Street" /></div>
+              <div><label>Town / city</label><input data-f="locality" placeholder="Romford" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Region</label><input data-f="region" placeholder="Essex" /></div>
+              <div><label>Postcode</label><input data-f="postcode" placeholder="RM1 1AA" /></div>
+            </div>
+            <div class="grid-2">
+              <div><label>Country code</label><input data-f="country" value="GB" placeholder="GB" /></div>
+              <div><label>Price range</label><input data-f="price" placeholder="££" /></div>
+            </div>
+            <label>Social / profile links <span class="hint">(one per line: LinkedIn, Instagram, Google Maps…)</span></label>
+            <textarea data-f="sameAs" placeholder="https://www.instagram.com/yourbrand&#10;https://g.page/yourbrand"></textarea>
+          </div>
+
+          <!-- Organization -->
+          <div class="form" data-form="organization" hidden>
+            <label>Organization name</label><input data-f="name" placeholder="Asquare AI Digital Labs" />
+            <label>Website URL</label><input data-f="url" placeholder="https://example.com" />
+            <label>Logo URL</label><input data-f="logo" placeholder="https://example.com/logo.png" />
+            <label>One-line description</label><input data-f="description" placeholder="What the business does" />
+            <label>Phone</label><input data-f="telephone" placeholder="+44 20 0000 0000" />
+            <label>Social / profile links <span class="hint">(one per line)</span></label>
+            <textarea data-f="sameAs" placeholder="https://www.linkedin.com/company/yourbrand"></textarea>
+          </div>
+
+          <!-- Service -->
+          <div class="form" data-form="service" hidden>
+            <label>Service name</label><input data-f="serviceType" placeholder="Alloy wheel repair" />
+            <label>Provider (business) name</label><input data-f="provider" placeholder="Gates Car" />
+            <label>Area served <span class="hint">(town / city)</span></label><input data-f="areaServed" placeholder="East London" />
+            <label>One-line description</label><input data-f="description" placeholder="What this service is" />
+            <div class="grid-2">
+              <div><label>From price</label><input data-f="price" placeholder="49" /></div>
+              <div><label>Currency</label><input data-f="currency" value="GBP" placeholder="GBP" /></div>
+            </div>
+            <label>Page URL</label><input data-f="url" placeholder="https://example.com/service" />
+          </div>
+
+          <!-- FAQ -->
+          <div class="form" data-form="faq" hidden>
+            <div id="faqList"></div>
+            <button class="btn ghost small" type="button" id="addFaq" style="margin-top:0.8rem">+ Add question</button>
+            <p class="hint" style="margin-top:0.6rem">Only mark up questions that are actually visible on the page.</p>
+          </div>
+
+          <!-- Article -->
+          <div class="form" data-form="article" hidden>
+            <label>Headline</label><input data-f="headline" placeholder="How to get found in AI answers" />
+            <label>Meta description</label><input data-f="description" placeholder="Short summary of the article" />
+            <label>Cover image URL</label><input data-f="image" placeholder="https://example.com/cover.jpg" />
+            <div class="grid-2">
+              <div><label>Published date</label><input data-f="datePublished" type="date" /></div>
+              <div><label>Modified date</label><input data-f="dateModified" type="date" /></div>
+            </div>
+            <label>Author name</label><input data-f="author" placeholder="Anirudh Katti" />
+            <div class="grid-2">
+              <div><label>Publisher name</label><input data-f="publisher" placeholder="Your brand" /></div>
+              <div><label>Publisher logo URL</label><input data-f="publisherLogo" placeholder="https://example.com/logo.png" /></div>
+            </div>
+            <label>Page URL</label><input data-f="url" placeholder="https://example.com/article" />
+          </div>
+        </div>
+
+        <div class="card out-card">
+          <div class="out-head">
+            <h2>Your JSON-LD</h2>
+            <button class="btn small" id="copyBtn" type="button">Copy</button>
+          </div>
+          <pre id="out">&lt;script type="application/ld+json"&gt;&lt;/script&gt;</pre>
+          <p class="valrow">
+            Paste inside your page's <code>&lt;head&gt;</code>, then check it with the
+            <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a>
+            and the <a href="https://validator.schema.org" target="_blank" rel="noopener">Schema Validator</a>.
+          </p>
+        </div>
+      </div>
+
+      <footer>
+        <span class="pill">Free</span>
+        <span>Built by <a href="https://anirudh.asquareaidigitallabs.co.uk" target="_blank" rel="noopener">Anirudh Katti</a> · SEO · AEO · GEO</span>
+        <a href="https://anirudh.asquareaidigitallabs.co.uk/book" target="_blank" rel="noopener">Book a free 30-min call →</a>
+      </footer>
+    </div>
+
+    <script>
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+      var typeSel = $("#type");
+      var out = $("#out");
+
+      function lines(v) {
+        return (v || "").split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+      }
+      function activeForm() { return $('.form[data-form="' + typeSel.value + '"]'); }
+      function vals() {
+        var o = {};
+        $$("[data-f]", activeForm()).forEach(function (el) { o[el.getAttribute("data-f")] = el.value.trim(); });
+        return o;
+      }
+      function clean(obj) {
+        // drop empty strings/arrays/objects recursively
+        if (Array.isArray(obj)) {
+          var a = obj.map(clean).filter(function (x) { return x !== undefined; });
+          return a.length ? a : undefined;
+        }
+        if (obj && typeof obj === "object") {
+          var r = {};
+          Object.keys(obj).forEach(function (k) {
+            var v = clean(obj[k]);
+            if (v !== undefined) r[k] = v;
+          });
+          return Object.keys(r).length ? r : undefined;
+        }
+        return obj === "" || obj === undefined || obj === null ? undefined : obj;
+      }
+
+      var builders = {
+        localbusiness: function (v) {
+          return {
+            "@context": "https://schema.org",
+            "@type": v.atype || "LocalBusiness",
+            "@id": (v.url || "https://example.com") + "#business",
+            name: v.name,
+            image: v.image,
+            url: v.url,
+            telephone: v.telephone,
+            priceRange: v.price,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: v.street,
+              addressLocality: v.locality,
+              addressRegion: v.region,
+              postalCode: v.postcode,
+              addressCountry: v.country
+            },
+            sameAs: lines(v.sameAs)
+          };
+        },
+        organization: function (v) {
+          return {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": (v.url || "https://example.com") + "#organization",
+            name: v.name,
+            url: v.url,
+            logo: v.logo,
+            description: v.description,
+            telephone: v.telephone,
+            sameAs: lines(v.sameAs)
+          };
+        },
+        service: function (v) {
+          var o = {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            serviceType: v.serviceType,
+            provider: v.provider ? { "@type": "LocalBusiness", name: v.provider } : undefined,
+            areaServed: v.areaServed ? { "@type": "City", name: v.areaServed } : undefined,
+            description: v.description,
+            url: v.url
+          };
+          if (v.price) o.offers = { "@type": "Offer", priceCurrency: v.currency || "GBP", price: v.price, url: v.url };
+          return o;
+        },
+        article: function (v) {
+          return {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: v.headline,
+            description: v.description,
+            image: v.image,
+            datePublished: v.datePublished,
+            dateModified: v.dateModified || v.datePublished,
+            author: v.author ? { "@type": "Person", name: v.author } : undefined,
+            publisher: v.publisher
+              ? { "@type": "Organization", name: v.publisher, logo: v.publisherLogo ? { "@type": "ImageObject", url: v.publisherLogo } : undefined }
+              : undefined,
+            mainEntityOfPage: v.url ? { "@type": "WebPage", "@id": v.url } : undefined
+          };
+        },
+        faq: function () {
+          var items = $$("#faqList .faq-item").map(function (it) {
+            var q = $('[data-f="q"]', it).value.trim();
+            var a = $('[data-f="a"]', it).value.trim();
+            if (!q || !a) return undefined;
+            return { "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } };
+          }).filter(Boolean);
+          return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items };
+        }
+      };
+
+      function render() {
+        var obj = clean(builders[typeSel.value](vals())) || {};
+        var json = JSON.stringify(obj, null, 2);
+        out.textContent = '<script type="application/ld+json">\n' + json + "\n<\/script>";
+      }
+
+      function showForm() {
+        $$(".form").forEach(function (f) { f.hidden = f.getAttribute("data-form") !== typeSel.value; });
+        render();
+      }
+
+      // FAQ rows
+      function addFaq(q, a) {
+        var el = document.createElement("div");
+        el.className = "faq-item";
+        el.innerHTML =
+          '<div class="faq-head"><b>Question</b><button class="btn danger" type="button" title="Remove">✕</button></div>' +
+          '<input data-f="q" placeholder="What are your opening hours?" />' +
+          '<label style="margin-top:0.5rem">Answer</label>' +
+          '<textarea data-f="a" placeholder="A clear 2-3 sentence answer that stands on its own."></textarea>';
+        if (q) $('[data-f="q"]', el).value = q;
+        if (a) $('[data-f="a"]', el).value = a;
+        $(".danger", el).addEventListener("click", function () { el.remove(); render(); });
+        $("#faqList").appendChild(el);
+      }
+
+      document.addEventListener("input", render);
+      typeSel.addEventListener("change", showForm);
+      $("#addFaq").addEventListener("click", function () { addFaq(); });
+      $("#copyBtn").addEventListener("click", function () {
+        navigator.clipboard.writeText(out.textContent).then(function () {
+          var b = $("#copyBtn"); b.textContent = "Copied ✓"; b.classList.add("copied");
+          setTimeout(function () { b.textContent = "Copy"; b.classList.remove("copied"); }, 1600);
+        });
+      });
+
+      // seed two FAQ rows and render
+      addFaq();
+      addFaq();
+      showForm();
+    </script>
+  </body>
+</html>
